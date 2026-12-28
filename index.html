@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bridles &amp; Jingle Bells</title>
-<meta name="claude:search" content="Christmas horse auction catalogue with 50 lots. Browse photos of every horse, filter by seller, breed and gender, sort by speed or height, open a lot for its full details, and star horses into a shortlist. Crimson and gold holiday look with a pine garland, falling snow and sleigh bells. Includes a page-turning version of the printed catalogue and the event giveaways.">
+<meta name="claude:search" content="Christmas horse auction catalogue with 50 lots. Browse photos of every horse, filter by seller, breed and gender, sort by speed or height, open a lot for its full details, and star horses into a shortlist. Crimson and gold holiday look with a pine garland, falling snow and sleigh bells. Includes a page-turning version of the printed catalogue and a prize wheel with editable names for each of the two giveaways.">
 <link rel="artifact-thumbnail" href="og.jpg">
 <meta name="description" content="Winter Horse Auction. 50 horses, December 28th, Blackwater.">
 <meta property="og:type" content="website">
@@ -29,7 +29,7 @@ h2{font-size:clamp(34px,4.4vw,52px)}
 p{margin:0}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .wrap{max-width:1272px;margin:auto;padding-inline:max(16px,3vw)}
@@ -117,10 +117,11 @@ svg.st{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 #none{margin-top:44px;font-size:20px}
 
 /* giveaways */
-.gifts{background:var(--pine);padding-block:88px 96px;color:#f4efdf}
+.gifts{overflow-x:clip;background:var(--pine);padding-block:88px 96px;color:#f4efdf}
 .gifts h2{color:var(--gold)}
 .gifts .lead{max-width:62ch;margin-top:16px;font-size:19px}
-.two{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;margin-top:44px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px 64px;margin-top:44px}
+.two>div{display:grid;grid-row:span 2;grid-template-rows:subgrid}
 .two h3{font-size:30px;color:var(--gold)}
 .two h3+p{margin-top:8px}
 .prizes{list-style:none;margin:20px 0 0;padding:0;columns:2;column-gap:32px}
@@ -129,6 +130,20 @@ svg.st{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .tick{position:relative;margin-top:24px;padding:26px 30px;background:var(--red);color:var(--cream);-webkit-mask:radial-gradient(circle at 0 50%,#0000 15px,#000 16px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 15px,#000 16px) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,#0000 15px,#000 16px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 15px,#000 16px) right/51% 100% no-repeat}
 .tick b{display:block;font:38px/1.1 "Berkshire Swash",Georgia,serif;color:var(--gold)}
 .two .how{margin-top:20px}
+.disc{position:relative;width:min(100%,520px);aspect-ratio:1;margin:auto}
+.disc canvas{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 14px 34px #04150fa0}
+.disc::before{content:"";position:absolute;z-index:1;left:50%;top:-16px;width:32px;height:36px;margin-left:-16px;background:linear-gradient(#fff3c4,#d9a63c);clip-path:polygon(0 0,100% 0,50% 100%);}
+.disc button{position:absolute;inset:0;margin:auto;width:24%;height:24%;border:4px solid var(--night);border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff6d0,#eec660 45%,#a9731f);color:var(--night);font:clamp(20px,2.2vw,29px)/1 "Berkshire Swash",Georgia,serif}
+.disc button:disabled{cursor:default;color:#3d051099}
+.won{display:block;min-height:58px;margin:18px 0 6px;text-align:center;font:clamp(32px,3.600vw,48px)/1.2 "Berkshire Swash",Georgia,serif;color:var(--gold);overflow-wrap:anywhere}
+.names{display:grid;grid-template-columns:1fr auto;gap:6px;font-weight:700}
+.names span:nth-child(2){font-weight:400}
+.names textarea{grid-column:1/-1;width:100%;height:176px;padding:12px 14px;border:1px solid #6f9686;border-radius:4px;background:#0b271e;resize:vertical;line-height:1.45;font-weight:400}
+.names textarea::placeholder{color:#8fb0a2}
+.past{counter-reset:w;margin:20px 0 0;padding:0;list-style:none}
+.past li{counter-increment:w;display:flex;align-items:center;gap:14px;border-top:1px solid #4d7464;font-size:19px;font-weight:700;overflow-wrap:anywhere}
+.past li::before{content:counter(w);color:var(--gold);min-width:1.2em}
+.past button{flex:none;margin-left:auto;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1}
 
 /* note */
 .note{background:var(--snow);color:var(--ink);padding-block:84px}
@@ -272,6 +287,7 @@ dd{font-weight:700;text-align:right}
     <p class="lead">To celebrate the holidays and give a little something back to the people who make this auction possible, you guys, we put together two simple giveaways for the end of the event.</p>
     <div class="two">
       <div>
+        <div>
         <h3>For everyone</h3>
         <p>Stay until the end! Just showing up and hanging out with us already means the world.</p>
         <ul class="prizes">
@@ -280,12 +296,27 @@ dd{font-weight:700;text-align:right}
           <li>Custom Catalog Service<small>A personalized catalog for up to 50 horses, photos not included</small></li>
           <li>1x SoD</li><li>2x Equine Potential</li><li>5x Stallion Cookies &amp; 5x Mare Cookies</li><li>1x Reindeer</li><li>5x Horse Lures</li><li>4x Horseshoes</li><li>$5,000</li>
         </ul>
+        </div>
+        <div class="wheel" data-wheel="all">
+          <div class="disc"><canvas aria-hidden="true"></canvas><button type="button">Spin</button></div>
+          <output class="won"></output>
+          <label class="names"><span>Names</span><span></span><textarea spellcheck="false" autocomplete="off" placeholder="Arthur&#10;Sadie&#10;Charles"></textarea></label>
+          <ol class="past" aria-label="Winners"></ol>
+        </div>
       </div>
       <div>
+        <div>
         <h3>For our buyers</h3>
         <p>A separate little raffle, an extra thank-you to everyone who takes a horse home.</p>
         <div class="tick"><b>5 horses</b>1 per winner, revealed live at the auction</div>
         <p class="how">Every horse you buy gets you 1 raffle ticket, so if you buy 5 horses, you get 5 tickets.</p>
+        </div>
+        <div class="wheel" data-wheel="buyers">
+          <div class="disc"><canvas aria-hidden="true"></canvas><button type="button">Spin</button></div>
+          <output class="won"></output>
+          <label class="names"><span>Names</span><span></span><textarea spellcheck="false" autocomplete="off" placeholder="Arthur x3&#10;Sadie&#10;Charles x2"></textarea></label>
+          <ol class="past" aria-label="Winners"></ol>
+        </div>
       </div>
     </div>
   </div>
@@ -447,10 +478,65 @@ new ResizeObserver(()=>{const o=stage.parentNode.clientWidth<840;if(o!==stage.cl
 $('#b-prev').onclick=()=>pf.flipPrev('bottom');$('#b-next').onclick=()=>pf.flipNext('bottom');
 $('#b-page').onchange=e=>go(+e.target.value);$('#b-go').onchange=e=>e.target.value&&go(+e.target.value);
 let inView=false;new IntersectionObserver(e=>inView=e[0].isIntersecting,{threshold:.5}).observe(stage);
-addEventListener('keydown',e=>{if(!inView||dlg.open||e.target.matches('input,select'))return;if(e.key==='ArrowRight')pf.flipNext('bottom');if(e.key==='ArrowLeft')pf.flipPrev('bottom')});
+addEventListener('keydown',e=>{if(!inView||dlg.open||e.target.matches('input,select,textarea'))return;if(e.key==='ArrowRight')pf.flipNext('bottom');if(e.key==='ArrowLeft')pf.flipPrev('bottom')});
 const book=$('#catalogue'),fullBtn=$('#b-full');fullBtn.hidden=!document.fullscreenEnabled;
 fullBtn.onclick=()=>(document.fullscreenElement?document.exitFullscreen():book.requestFullscreen()).catch(()=>{fullBtn.hidden=true});
 document.addEventListener('fullscreenchange',()=>{fullBtn.textContent=document.fullscreenElement?'Exit full screen':'Full screen';setTimeout(()=>pf.update(),60)});
+
+/* giveaway wheels: buyers count tickets ("Name x3" or repeated lines), everyone else counts once */
+const WKEY='bjb-wheels',INK=[['#8c1226','#fdf0d3'],['#fdf0d3','#8c1226'],['#1f6b4c','#fdf0d3'],['#efcf7e','#3d0510']];
+let saved={};try{saved=JSON.parse(localStorage.getItem(WKEY))||{}}catch{}
+function entries(text,tickets){
+  const m=new Map;
+  for(const line of text.split('\n')){
+    const t=tickets&&line.match(/^(.*\S)\s+[x×]\s*(\d{1,3})\s*$/i),name=(t?t[1]:line).trim().replace(/\s+/g,' '),k=name.toLowerCase(),n=t?+t[2]:1;
+    if(!name||!n)continue;
+    const o=m.get(k);if(!o)m.set(k,{k,name,n});else if(tickets)o.n+=n;
+  }
+  return[...m.values()];
+}
+function pickAt(list,u){let t=u*list.reduce((s,e)=>s+e.n,0),a=0;for(const e of list){if(t<e.n)return{e,mid:a+e.n/2};t-=e.n;a+=e.n}}
+document.querySelectorAll('[data-wheel]').forEach(box=>{
+  const id=box.dataset.wheel,tickets=id==='buyers',cv=box.querySelector('canvas'),btn=box.querySelector('button'),out=box.querySelector('output'),ta=box.querySelector('textarea'),cnt=box.querySelector('.names span:nth-child(2)'),past=box.querySelector('ol');
+  const st={names:'',won:[],...saved[id]};let rot=0,busy=false,list=[],hit=null;ta.value=st.names;
+  const pool=()=>entries(st.names,tickets).filter(e=>!st.won.some(w=>w.toLowerCase()===e.k));
+  const save=()=>{saved[id]=st;try{localStorage.setItem(WKEY,JSON.stringify(saved))}catch{}};
+  function paint(){
+    const[g,w]=fit(cv),R=w/2,r=R-13,total=list.reduce((s,e)=>s+e.n,0),blank=!total,sl=blank?Array.from({length:12},()=>({n:1,name:''})):list,sum=blank?12:total;let a=-Math.PI/2;
+    g.translate(R,R);g.fillStyle='#4a2414';g.beginPath();g.arc(0,0,R,0,7);g.fill();
+    sl.forEach((e,i)=>{
+      const d=e.n/sum*Math.PI*2,[bg,fg]=INK[i&&i===sl.length-1&&i%4===0?2:i%4];
+      g.globalAlpha=hit&&e!==hit?.3:1;g.fillStyle=bg;g.beginPath();g.moveTo(0,0);g.arc(0,0,r,a,a+d);g.fill();
+      const f=Math.min(w*.052,d*r*.62,30);
+      if(e.name&&f>7){
+        g.save();g.rotate(a+d/2);g.fillStyle=fg;g.font=`700 ${f}px "Alegreya Sans",Candara,sans-serif`;g.textAlign='right';g.textBaseline='middle';
+        const x=e.n>1?' ×'+e.n:'';let s=e.name;while(s.length>1&&g.measureText(s+x).width>r*.64)s=s.slice(0,s.endsWith('…')?-2:-1).trimEnd()+'…';
+        g.fillText(s+x,r-w*.035,1);g.restore();
+      }
+      a+=d;
+    });
+    g.globalAlpha=1;g.strokeStyle='#efcf7e';g.lineWidth=2;g.beginPath();g.arc(0,0,r,0,7);g.stroke();
+    g.fillStyle='#efcf7e';for(let i=0;i<32;i++){g.beginPath();g.arc(Math.cos(i*Math.PI/16)*(R-6.500),Math.sin(i*Math.PI/16)*(R-6.500),3,0,7);g.fill()}
+  }
+  function show(){
+    const all=pool(),t=all.reduce((s,e)=>s+e.n,0);
+    cnt.textContent=`${all.length} ${all.length===1?'name':'names'}`+(tickets?`, ${t} ${t===1?'ticket':'tickets'}`:'');
+    btn.disabled=busy||!all.length;ta.readOnly=busy;
+    past.replaceChildren(...st.won.map((n,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent='×';b.disabled=busy;b.setAttribute('aria-label','Remove '+n);b.onclick=()=>{st.won.splice(i,1);reset()};li.append(n,b);return li}));
+  }
+  function reset(){hit=null;out.textContent='';list=pool();save();show();paint()}
+  ta.oninput=()=>{st.names=ta.value;reset()};
+  btn.onclick=async()=>{
+    list=pool();if(busy||!list.length)return;
+    busy=true;hit=null;out.textContent='';show();paint();
+    const u=crypto.getRandomValues(new Uint32Array(2)),{e,mid}=pickAt(list,u[0]/2**32),sum=list.reduce((s,x)=>s+x.n,0);
+    const stop=(mid+(u[1]/2**32-.5)*.8*e.n)/sum*360,from=rot;rot+=360*7+(((-stop-rot)%360)+360)%360;
+    cv.style.transform=`rotate(${rot}deg)`;
+    await cv.animate([{transform:`rotate(${from}deg)`},{transform:`rotate(${rot}deg)`}],{duration:still?1:7000,easing:'cubic-bezier(.12,.72,.08,1)'}).finished.catch(()=>0);
+    busy=false;hit=e;st.won.push(e.name);out.textContent=e.name;save();show();paint();
+  };
+  list=pool();show();new ResizeObserver(paint).observe(cv);document.fonts?.ready.then(paint);
+});
 
 /* tree line, garland, snow */
 let seed=7;const R=()=>(seed=seed*16807%2147483647)/2147483647;
