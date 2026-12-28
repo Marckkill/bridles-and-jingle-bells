@@ -483,7 +483,7 @@ const book=$('#catalogue'),fullBtn=$('#b-full');fullBtn.hidden=!document.fullscr
 fullBtn.onclick=()=>(document.fullscreenElement?document.exitFullscreen():book.requestFullscreen()).catch(()=>{fullBtn.hidden=true});
 document.addEventListener('fullscreenchange',()=>{fullBtn.textContent=document.fullscreenElement?'Exit full screen':'Full screen';setTimeout(()=>pf.update(),60)});
 
-/* giveaway wheels: buyers count tickets ("Name x3" or repeated lines), everyone else counts once */
+/* giveaway wheels: buyers count tickets ("Name x3" or repeated lines), everyone else counts once; each win uses up one */
 const WKEY='bjb-wheels',INK=[['#8c1226','#fdf0d3'],['#fdf0d3','#8c1226'],['#1f6b4c','#fdf0d3'],['#efcf7e','#3d0510']];
 let saved={};try{saved=JSON.parse(localStorage.getItem(WKEY))||{}}catch{}
 function entries(text,tickets){
@@ -499,7 +499,7 @@ function pickAt(list,u){let t=u*list.reduce((s,e)=>s+e.n,0),a=0;for(const e of l
 document.querySelectorAll('[data-wheel]').forEach(box=>{
   const id=box.dataset.wheel,tickets=id==='buyers',cv=box.querySelector('canvas'),btn=box.querySelector('button'),out=box.querySelector('output'),ta=box.querySelector('textarea'),cnt=box.querySelector('.names span:nth-child(2)'),past=box.querySelector('ol');
   const st={names:'',won:[],...saved[id]};let rot=0,busy=false,list=[],hit=null;ta.value=st.names;
-  const pool=()=>entries(st.names,tickets).filter(e=>!st.won.some(w=>w.toLowerCase()===e.k));
+  const pool=()=>entries(st.names,tickets).map(e=>({...e,n:e.n-st.won.filter(w=>w.toLowerCase()===e.k).length})).filter(e=>e.n>0);
   const save=()=>{saved[id]=st;try{localStorage.setItem(WKEY,JSON.stringify(saved))}catch{}};
   function paint(){
     const[g,w]=fit(cv),R=w/2,r=R-13,total=list.reduce((s,e)=>s+e.n,0),blank=!total,sl=blank?Array.from({length:12},()=>({n:1,name:''})):list,sum=blank?12:total;let a=-Math.PI/2;
